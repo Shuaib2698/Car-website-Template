@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Customs | Car Modification & Detailing Studio — Bengaluru</title>
+
+  <!-- Google Fonts: Rajdhani (bold automotive headings) & Inter (clean body copy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            steel: '#1C1C22',
+            accent: 'var(--accent)',
+            'accent-hover': 'var(--accent-hover)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Dynamic Theme Accent Variables (Controlled by S2A Digital Demo Mode) */
+    :root {
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --accent-rgb: 249, 115, 22;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle carbon / grid texture overlay */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Glowing accent utilities */
+    .glow-btn {
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35);
+      transition: all 0.25s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 34px rgba(var(--accent-rgb), 0.55);
+      transform: translateY(-1px);
+    }
+
+    .card-hover {
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -10px rgba(var(--accent-rgb), 0.2);
+    }
+
+    /* Glassmorphic Header */
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Subtle Hero Zoom Animation */
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .animate-slow-zoom {
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    /* Drawer & Modal Animations */
+    .modal-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .drawer-slide-in {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-white">
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between py-3">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-accent/15 border border-accent/40 flex items-center justify-center group-hover:bg-accent/25 transition">
+          <!-- Minimal geometric automotive chevron emblem -->
+          <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L3 20h5l4-8 4 8h5L12 3z" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display text-2xl font-bold tracking-wider text-white">APEX <span class="text-accent">CUSTOMS</span></span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-zinc-400">Bengaluru Performance Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#builds" class="hover:text-white transition">Builds</a>
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#reviews" class="hover:text-white transition">Reviews</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openQuoteDrawer()"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white font-semibold text-sm glow-btn cursor-pointer"
+        >
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          Book Consultation
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2.5 rounded-lg border border-white/10 text-zinc-200 hover:bg-white/5 transition"
+          aria-label="Toggle Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 space-y-2">
+      <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-white/5 font-medium">Services</a>
+      <a href="#builds" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-white/5 font-medium">Builds</a>
+      <a href="#process" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-white/5 font-medium">Process</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-white/5 font-medium">Reviews</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-white/5 font-medium">Contact</a>
+      <button
+        onclick="toggleMobileMenu(); openQuoteDrawer();"
+        class="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent hover:bg-accent-hover text-white font-semibold text-sm glow-btn"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Book Consultation
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+       ========================================================= -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Atmospheric Background Image + Dark Vignette -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/09090B/F97316?text=APEX+CUSTOMS'"
+        alt="Modified dark sports car in studio lighting"
+        class="w-full h-full object-cover object-center opacity-45 animate-slow-zoom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent"></div>
+      <div class="absolute inset-0 bg-grid opacity-50"></div>
+    </div>
+
+    <!-- Ambient Accent Glow Orb -->
+    <div
+      class="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[120px] opacity-25 pointer-events-none"
+      style="background: var(--accent);"
+    ></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <!-- Location Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium tracking-wider uppercase text-zinc-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          Jayanagar, Bengaluru • Open Mon–Sun
+        </div>
+
+        <!-- Bold Headline -->
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[0.98] mb-5">
+          Transform <br />
+          <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #ffffff 10%, var(--accent) 95%);">
+            Your Drive
+          </span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed mb-8">
+          Custom Wraps, Aero Bodykits, Exhausts, Forged Alloys &amp; Ceramic Detailing in Bengaluru. Engineered for presence, built for performance.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+          <button
+            onclick="openQuoteDrawer()"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-base glow-btn cursor-pointer"
+          >
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Get a Quote on WhatsApp
+          </button>
+          <a
+            href="#services"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base transition"
+          >
+            Explore Services
+            <i data-lucide="arrow-down-right" class="w-4 h-4 text-accent"></i>
+          </a>
+        </div>
+
+        <!-- 3 Sleek Stat Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+          <div class="bg-charcoal/85 backdrop-blur border border-white/10 rounded-xl px-5 py-4">
+            <div class="font-display text-3xl font-bold text-white">450+</div>
+            <div class="text-xs uppercase tracking-wider text-zinc-400 mt-0.5">Custom Builds Completed</div>
+          </div>
+          <div class="bg-charcoal/85 backdrop-blur border border-white/10 rounded-xl px-5 py-4">
+            <div class="font-display text-3xl font-bold text-white flex items-center gap-1.5">
+              4.9 <span class="text-accent text-2xl">★</span>
+            </div>
+            <div class="text-xs uppercase tracking-wider text-zinc-400 mt-0.5">Rated Studio in BLR</div>
+          </div>
+          <div class="bg-charcoal/85 backdrop-blur border border-white/10 rounded-xl px-5 py-4">
+            <div class="font-display text-3xl font-bold text-white">5-Year</div>
+            <div class="text-xs uppercase tracking-wider text-zinc-400 mt-0.5">Wrap &amp; PPF Warranty</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE SERVICES GRID
+       ========================================================= -->
+  <section id="services" class="py-20 sm:py-24 bg-obsidian border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">What We Build</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-2">
+            Signature <span class="text-zinc-400">Services</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="service-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="service-tab active px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-accent text-white">All</button>
+          <button data-filter="exterior" class="service-tab px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Exterior</button>
+          <button data-filter="performance" class="service-tab px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Performance</button>
+          <button data-filter="protection" class="service-tab px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Protection</button>
+        </div>
+      </div>
+
+      <!-- Services Grid (Populated via JS for clean filtering) -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FEATURED BUILDS / GALLERY SHOWCASE
+       ========================================================= -->
+  <section id="builds" class="py-20 sm:py-24 bg-[#0C0C0F] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Portfolio</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-2">
+            Featured <span class="text-zinc-400">Builds</span>
+          </h2>
+        </div>
+
+        <!-- Gallery Filter Pills -->
+        <div id="build-filters" class="flex flex-wrap gap-2">
+          <button data-bfilter="all" class="build-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer bg-accent text-white">All Builds</button>
+          <button data-bfilter="wraps" class="build-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Wraps &amp; PPF</button>
+          <button data-bfilter="aero" class="build-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Aero &amp; Stance</button>
+          <button data-bfilter="interior" class="build-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition cursor-pointer bg-charcoal border border-white/10 text-zinc-300 hover:text-white">Interior &amp; Audio</button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="builds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3-STEP PROCESS STRIP
+       ========================================================= -->
+  <section id="process" class="py-20 bg-obsidian border-t border-white/5 bg-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">How It Works</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-2">
+          From Concept to <span class="text-accent">Street</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        <!-- Step 1 -->
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-7 relative card-hover">
+          <div class="font-display text-5xl font-bold text-accent/25 absolute top-5 right-6">01</div>
+          <div class="w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent mb-5">
+            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Consultation &amp; Design</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Share your car model and vision via WhatsApp or at our studio. We lock in wrap swatches, aero parts, wheel offsets, and transparent pricing.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-7 relative card-hover">
+          <div class="font-display text-5xl font-bold text-accent/25 absolute top-5 right-6">02</div>
+          <div class="w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent mb-5">
+            <i data-lucide="wrench" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Precision Build</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Certified technicians execute the build inside our dust-controlled bays with daily progress photos sent straight to your WhatsApp.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-7 relative card-hover">
+          <div class="font-display text-5xl font-bold text-accent/25 absolute top-5 right-6">03</div>
+          <div class="w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent mb-5">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">Final Inspection &amp; Delivery</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            36-point quality check under studio LEDs, curing sign-off, aftercare kit handover, and full digital warranty registration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CLIENT TESTIMONIALS
+       ========================================================= -->
+  <section id="reviews" class="py-20 bg-[#0C0C0F] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Owner Reviews</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-2">
+            Trusted by <span class="text-zinc-400">Enthusiasts</span>
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-white/10 text-sm text-zinc-300">
+          <span class="text-accent font-bold">4.9 ★</span> Average from 180+ Google Reviews
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-6 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex text-accent text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+              “Got full satin black wrap and red caliper paint on my BMW 330i. Panel edges are completely tucked—looks straight out of the factory.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-9 h-9 rounded-full bg-accent/20 text-accent font-bold flex items-center justify-center text-sm">RK</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Rohan Kulkarni</div>
+              <div class="text-xs text-zinc-400">BMW 330i M Sport</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-6 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex text-accent text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+              “Installed a valvetronic cat-back exhaust and carbon diffuser on my Virtus GT. Zero drone on highways and sounds insane with valves open.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-9 h-9 rounded-full bg-accent/20 text-accent font-bold flex items-center justify-center text-sm">AM</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Aarav Menon</div>
+              <div class="text-xs text-zinc-400">VW Virtus GT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-6 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex text-accent text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-5">
+              “Opted for 9H ceramic coating and Alcantara interior trim for my Fortuner. Water beading is unreal even after monsoon drives.”
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-9 h-9 rounded-full bg-accent/20 text-accent font-bold flex items-center justify-center text-sm">SN</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Siddharth Nair</div>
+              <div class="text-xs text-zinc-400">Toyota Fortuner Legender</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STUDIO LOCATION / HOURS & CONTACT
+       ========================================================= -->
+  <section id="contact" class="py-20 bg-obsidian border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Studio Info Card -->
+        <div class="bg-charcoal border border-white/10 rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-accent">Visit The Studio</span>
+            <h2 class="font-display text-4xl font-bold uppercase text-white mt-2 mb-4">
+              Ready For Your <span class="text-accent">Build?</span>
+            </h2>
+            <p class="text-sm text-zinc-400 mb-8 max-w-md">
+              Drop by our detailing &amp; performance bay in Jayanagar for a live wrap swatch walkthrough and custom quote.
+            </p>
+
+            <div class="space-y-5 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Studio Address (Demo)</div>
+                  <div class="text-zinc-400">No. 48, 11th Main Road, 4th Block, Jayanagar, Bengaluru, Karnataka 560011</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Working Hours</div>
+                  <div class="text-zinc-400">Mon – Sun: 10:00 AM – 8:30 PM</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Direct Call &amp; WhatsApp</div>
+                  <div class="text-zinc-400">+91 98765 43210 (Demo Number)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-white/10">
+            <button
+              onclick="openQuoteDrawer()"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm glow-btn cursor-pointer"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              WhatsApp Quote
+            </button>
+            <a
+              href="tel:+919876543210"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition"
+            >
+              <i data-lucide="phone-call" class="w-4 h-4 text-accent"></i>
+              Call Studio
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Map Placeholder Card -->
+        <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden relative min-h-[340px] flex items-center justify-center">
+          <iframe
+            title="Apex Customs Jayanagar Bengaluru Location"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=77.5750%2C12.9200%2C77.5950%2C12.9360&amp;layer=mapnik"
+            class="w-full h-full min-h-[340px] grayscale contrast-125 invert opacity-75"
+            loading="lazy"
+          ></iframe>
+          <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-obsidian/90 backdrop-blur border border-white/15 rounded-xl px-4 py-3 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+            <div class="text-xs">
+              <div class="font-semibold text-white">Apex Customs Studio</div>
+              <div class="text-zinc-400">4th Block, Jayanagar, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-[#060608] border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-display text-xl font-bold tracking-wider text-white">
+          APEX <span class="text-accent">CUSTOMS</span>
+        </div>
+        <p class="text-xs text-zinc-500 mt-1">© 2026 Apex Customs Bengaluru. All rights reserved.</p>
+      </div>
+
+      <!-- Subtle S2A Digital Credit -->
+      <div class="text-xs text-zinc-400 bg-white/5 border border-white/10 rounded-full px-4 py-2">
+        Template by <span class="text-white font-semibold">S2A Digital</span> — Design • Develop • Deliver
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       WHATSAPP QUOTE / BOOKING DRAWER MODAL
+       ========================================================= -->
+  <div id="quote-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm modal-fade-in" onclick="closeQuoteDrawer()">
+    <div
+      class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-charcoal border-l border-white/10 p-6 sm:p-8 overflow-y-auto drawer-slide-in flex flex-col"
+      onclick="event.stopPropagation()"
+    >
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <div>
+          <h3 class="font-display text-2xl font-bold uppercase text-white">Get a Custom Quote</h3>
+          <p class="text-xs text-zinc-400">Pre-fills your inquiry directly in WhatsApp.</p>
+        </div>
+        <button onclick="closeQuoteDrawer()" class="p-2 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="quote-form" onsubmit="submitWhatsAppQuote(event)" class="space-y-5 mt-6 flex-1">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">Your Car Model *</label>
+          <input
+            type="text"
+            id="q-car-model"
+            required
+            placeholder="e.g., BMW M340i, VW Virtus GT, Mahindra Thar"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">Select Services *</label>
+          <div class="grid grid-cols-1 gap-2" id="q-services-list">
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Vinyl Wraps & PPF" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Vinyl Wraps &amp; PPF</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Aero Bodykits" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Aero Bodykits</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Performance Exhausts" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Performance Exhausts</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Forged Alloys & Stance" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Forged Alloys &amp; Stance</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Custom Interiors" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Custom Interiors</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-white/10 hover:border-accent/50 cursor-pointer transition">
+              <input type="checkbox" value="Ceramic Detailing" class="accent-checkbox w-4 h-4 accent-[#F97316]" />
+              <span class="text-sm text-zinc-200">Ceramic Detailing</span>
+            </label>
+          </div>
+          <p id="q-service-error" class="hidden text-xs text-red-400 mt-1.5">Please select at least one service.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">Preferred Date</label>
+          <input
+            type="date"
+            id="q-date"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white text-sm focus:outline-none focus:border-accent"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">Notes (Optional)</label>
+          <textarea
+            id="q-notes"
+            rows="2"
+            placeholder="Preferred wrap color, exhaust style, budget range..."
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-accent resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm glow-btn cursor-pointer"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Send on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BUILD GALLERY LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="build-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm modal-fade-in" onclick="closeBuildModal()">
+    <div class="relative w-full max-w-3xl bg-charcoal border border-white/15 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeBuildModal()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-obsidian/80 border border-white/15 text-white hover:bg-accent transition cursor-pointer" aria-label="Close modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="h-64 md:h-auto relative">
+          <img id="bm-img" src="" alt="Build photo" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span id="bm-cat" class="inline-block px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent text-[11px] font-semibold uppercase tracking-wider mb-3"></span>
+            <h3 id="bm-title" class="font-display text-3xl font-bold uppercase text-white mb-4"></h3>
+            <div class="space-y-3 text-sm border-t border-white/10 pt-4">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-zinc-500">Mods Installed</div>
+                <div id="bm-mods" class="text-zinc-200 mt-0.5 leading-relaxed"></div>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-zinc-500">Turnaround Time</div>
+                <div id="bm-time" class="text-white font-semibold mt-0.5"></div>
+              </div>
+            </div>
+          </div>
+          <button
+            id="bm-quote-btn"
+            class="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold text-sm glow-btn cursor-pointer"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Build Something Similar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DEMO MODE — FLOATING THEME ACCENT SWITCHER (For S2A Digital)
+       ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <div id="theme-panel" class="hidden mb-3 bg-charcoal/95 backdrop-blur border border-white/15 rounded-2xl p-3.5 shadow-2xl w-52">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">Swap Theme Accent</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="setThemeAccent('#F97316', '#EA580C', '249, 115, 22')" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-xs text-zinc-200 cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-[#F97316]"></span> Orange
+        </button>
+        <button onclick="setThemeAccent('#EF4444', '#DC2626', '239, 68, 68')" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-xs text-zinc-200 cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-[#EF4444]"></span> Crimson
+        </button>
+        <button onclick="setThemeAccent('#06B6D4', '#0891B2', '6, 182, 212')" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-xs text-zinc-200 cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-[#06B6D4]"></span> Cyan
+        </button>
+        <button onclick="setThemeAccent('#9B30FF', '#7E22CE', '155, 48, 255')" class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-obsidian border border-white/10 hover:border-white/30 text-xs text-zinc-200 cursor-pointer">
+          <span class="w-3 h-3 rounded-full bg-[#9B30FF]"></span> Violet
+        </button>
+      </div>
+    </div>
+
+    <button
+      onclick="toggleThemePanel()"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-charcoal/95 backdrop-blur border border-white/20 text-xs font-semibold text-white shadow-xl hover:border-accent transition cursor-pointer"
+      title="S2A Digital Live Demo Theme Switcher"
+    >
+      <span class="w-3 h-3 rounded-full bg-accent"></span>
+      Demo Mode — Theme
+    </button>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVITY
+       ========================================================= -->
+  <script>
+    // Centralized Business Config (Easy for S2A Digital to swap per client)
+    const STUDIO_CONFIG = {
+      name: 'Apex Customs',
+      whatsappNumber: '91XXXXXXXXXX', // Replace with client's 10-digit number prefixed by 91
+    };
+
+    const SERVICES = [
+      {
+        id: 'wraps',
+        name: 'Vinyl Wraps & PPF',
+        category: 'protection',
+        price: '₹45,000 – ₹1,85,000',
+        time: '3–5 Days',
+        desc: 'Full color-change wraps in matte, satin, or gloss plus self-healing TPU paint protection film.',
+        img: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'aero',
+        name: 'Aero Bodykits',
+        category: 'exterior',
+        price: '₹28,000 – ₹1,40,000',
+        time: '2–6 Days',
+        desc: 'Widebody conversions, carbon fiber front splitters, rear diffusers, side skirts, and GT wings.',
+        img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'exhaust',
+        name: 'Performance Exhausts',
+        category: 'performance',
+        price: '₹32,000 – ₹1,65,000',
+        time: '1–2 Days',
+        desc: 'Valvetronic cat-back systems, burnt titanium tips, downpipes, and custom dyno ECU tuning.',
+        img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'alloys',
+        name: 'Forged Alloys & Stance',
+        category: 'performance',
+        price: '₹55,000 – ₹2,40,000',
+        time: '1 Day',
+        desc: 'Custom forged & flow-formed rims, lowering springs, coilovers, and high-temp caliper painting.',
+        img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'interiors',
+        name: 'Custom Interiors',
+        category: 'exterior',
+        price: '₹22,000 – ₹95,000',
+        time: '2–4 Days',
+        desc: 'Bespoke Alcantara upholstery, carbon steering wheels, starlight headliners, and ambient LED kits.',
+        img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'detailing',
+        name: 'Ceramic Detailing',
+        category: 'protection',
+        price: '₹18,000 – ₹48,000',
+        time: '2 Days',
+        desc: 'Multi-stage swirl correction followed by 9H graphene/ceramic coating for deep hydrophobic gloss.',
+        img: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    const BUILDS = [
+      {
+        id: 1,
+        car: 'Porsche 911 Carrera',
+        category: 'wraps',
+        label: 'Wraps & PPF',
+        mods: 'Satin Stealth PPF, Gloss Carbon Mirror Caps, 9H Wheel Ceramic Coating',
+        time: '4 Days',
+        img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 2,
+        car: 'BMW M4 Competition',
+        category: 'aero',
+        label: 'Aero & Stance',
+        mods: 'Carbon Fiber Front Splitter, Side Skirts, Valvetronic Exhaust, Forged 20" Alloys',
+        time: '5 Days',
+        img: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 3,
+        car: 'Ford Mustang GT',
+        category: 'aero',
+        label: 'Aero & Stance',
+        mods: 'GT500 Front Bumper Conversion, Lowering Coilovers, Titanium Quad Tips',
+        time: '4 Days',
+        img: 'https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 4,
+        car: 'Mercedes-AMG G63',
+        category: 'interior',
+        label: 'Interior & Audio',
+        mods: 'Starlight Headliner (850 Fibers), Custom Red/Black Nappa Trim, 64-Color Ambient LEDs',
+        time: '3 Days',
+        img: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 5,
+        car: 'Audi RS5 Sportback',
+        category: 'wraps',
+        label: 'Wraps & PPF',
+        mods: 'Nardo Grey Full Vinyl Wrap, De-chrome Blackout Package, Caliper Repaint',
+        time: '3 Days',
+        img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 6,
+        car: 'VW Virtus GT',
+        category: 'interior',
+        label: 'Interior & Audio',
+        mods: 'Alcantara Flat-Bottom Steering Wheel, Custom Red Stitching, Door Damping & Audio Upgrade',
+        time: '2 Days',
+        img: 'https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=900&q=80',
+      },
+    ];
+
+    // Render Services Grid
+    function renderServices(filter = 'all') {
+      const grid = document.getElementById('services-grid');
+      const filtered = filter === 'all' ? SERVICES : SERVICES.filter((s) => s.category === filter);
+
+      grid.innerHTML = filtered
+        .map(
+          (s) => `
+          <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden card-hover flex flex-col">
+            <div class="relative h-48 overflow-hidden">
+              <img
+                src="${s.img}"
+                onerror="this.src='https://placehold.co/800x500/121216/F97316?text=${encodeURIComponent(s.name)}'"
+                alt="${s.name}"
+                class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/80 backdrop-blur border border-white/10 text-[10px] font-semibold uppercase tracking-wider text-accent">
+                ${s.category}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/80 backdrop-blur border border-white/10 text-[11px] font-medium text-zinc-200">
+                ${s.time}
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-bold uppercase text-white mb-2">${s.name}</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed mb-5">${s.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10 gap-3">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-zinc-500">Starts From</div>
+                  <div class="text-sm font-bold text-white">${s.price}</div>
+                </div>
+                <button
+                  onclick="openQuoteDrawer('${s.name}')"
+                  class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold uppercase tracking-wider transition cursor-pointer shrink-0"
+                >
+                  Get Quote
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Render Featured Builds Grid
+    function renderBuilds(filter = 'all') {
+      const grid = document.getElementById('builds-grid');
+      const filtered = filter === 'all' ? BUILDS : BUILDS.filter((b) => b.category === filter);
+
+      grid.innerHTML = filtered
+        .map(
+          (b) => `
+          <div
+            onclick="openBuildModal(${b.id})"
+            class="group relative h-72 rounded-2xl overflow-hidden border border-white/10 card-hover cursor-pointer"
+          >
+            <img
+              src="${b.img}"
+              onerror="this.src='https://placehold.co/900x600/121216/F97316?text=${encodeURIComponent(b.car)}'"
+              alt="${b.car}"
+              class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-5">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-accent/20 border border-accent/40 text-accent text-[10px] font-semibold uppercase tracking-wider mb-1.5">
+                ${b.label}
+              </span>
+              <h3 class="font-display text-2xl font-bold uppercase text-white">${b.car}</h3>
+              <p class="text-xs text-zinc-300 mt-0.5 line-clamp-1">${b.mods}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Filter Tab Listeners
+    document.querySelectorAll('.service-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.service-tab').forEach((b) => {
+          b.classList.remove('bg-accent', 'text-white');
+          b.classList.add('bg-charcoal', 'border', 'border-white/10', 'text-zinc-300');
+        });
+        btn.classList.add('bg-accent', 'text-white');
+        btn.classList.remove('bg-charcoal', 'border', 'border-white/10', 'text-zinc-300');
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll('.build-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.build-tab').forEach((b) => {
+          b.classList.remove('bg-accent', 'text-white');
+          b.classList.add('bg-charcoal', 'border', 'border-white/10', 'text-zinc-300');
+        });
+        btn.classList.add('bg-accent', 'text-white');
+        btn.classList.remove('bg-charcoal', 'border', 'border-white/10', 'text-zinc-300');
+        renderBuilds(btn.dataset.bfilter);
+      });
+    });
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // WhatsApp Quote Drawer
+    function openQuoteDrawer(preselectService = '') {
+      const backdrop = document.getElementById('quote-drawer-backdrop');
+      backdrop.classList.remove('hidden');
+      document.getElementById('q-service-error').classList.add('hidden');
+
+      if (preselectService) {
+        document.querySelectorAll('#q-services-list input[type="checkbox"]').forEach((cb) => {
+          cb.checked = cb.value.toLowerCase() === preselectService.toLowerCase();
+        });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeQuoteDrawer() {
+      document.getElementById('quote-drawer-backdrop').classList.add('hidden');
+    }
+
+    function submitWhatsAppQuote(event) {
+      event.preventDefault();
+      const car = document.getElementById('q-car-model').value.trim();
+      const date = document.getElementById('q-date').value || 'Flexible';
+      const notes = document.getElementById('q-notes').value.trim();
+      const selected = Array.from(document.querySelectorAll('#q-services-list input:checked')).map((el) => el.value);
+
+      if (selected.length === 0) {
+        document.getElementById('q-service-error').classList.remove('hidden');
+        return;
+      }
+
+      let message = `Hi ${STUDIO_CONFIG.name}, I'd like a quote for my *${car}*.\n\n*Services:* ${selected.join(', ')}\n*Preferred Date:* ${date}`;
+      if (notes) message += `\n*Notes:* ${notes}`;
+
+      const url = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeQuoteDrawer();
+    }
+
+    // Build Lightbox Modal
+    function openBuildModal(id) {
+      const build = BUILDS.find((b) => b.id === id);
+      if (!build) return;
+      document.getElementById('bm-img').src = build.img;
+      document.getElementById('bm-cat').textContent = build.label;
+      document.getElementById('bm-title').textContent = build.car;
+      document.getElementById('bm-mods').textContent = build.mods;
+      document.getElementById('bm-time').textContent = build.time;
+      document.getElementById('bm-quote-btn').onclick = () => {
+        closeBuildModal();
+        document.getElementById('q-car-model').value = build.car;
+        openQuoteDrawer();
+      };
+      const modal = document.getElementById('build-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBuildModal() {
+      const modal = document.getElementById('build-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Demo Mode Accent Switcher
+    function toggleThemePanel() {
+      document.getElementById('theme-panel').classList.toggle('hidden');
+    }
+
+    function setThemeAccent(hex, hoverHex, rgb) {
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-hover', hoverHex);
+      document.documentElement.style.setProperty('--accent-rgb', rgb);
+      document.querySelectorAll('.accent-checkbox').forEach((cb) => {
+        cb.style.accentColor = hex;
+      });
+    }
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuoteDrawer();
+        closeBuildModal();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServices('all');
+      renderBuilds('all');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
